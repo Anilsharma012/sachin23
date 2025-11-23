@@ -27,6 +27,8 @@ export const api = {
     fetchJSON<T>(path, { method: "POST", body: JSON.stringify(body) }),
   put: <T>(path: string, body: unknown) =>
     fetchJSON<T>(path, { method: "PUT", body: JSON.stringify(body) }),
+  patch: <T>(path: string, body: unknown) =>
+    fetchJSON<T>(path, { method: "PATCH", body: JSON.stringify(body) }),
   delete: <T>(path: string) =>
     fetchJSON<T>(path, { method: "DELETE" }),
 };
