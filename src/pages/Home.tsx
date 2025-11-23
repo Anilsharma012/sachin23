@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code2, Sparkles, ExternalLink, Github, Star } from "lucide-react";
+import { ArrowRight, Code2, Sparkles, ExternalLink, Github, Star, Smartphone, Globe, Zap, Package, Settings, Database } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
