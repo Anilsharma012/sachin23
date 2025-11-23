@@ -103,7 +103,7 @@ const AdminDashboard = () => {
           <p className="text-muted-foreground mt-2">Welcome to your portfolio admin panel</p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
           {statCards.map((card, index) => {
             const Icon = card.icon;
             return (
