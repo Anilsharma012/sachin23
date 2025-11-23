@@ -116,6 +116,16 @@ const AdminDashboard = () => {
                   Edit Content Sections
                 </Button>
               </Link>
+              <Link to="/admin/resume">
+                <Button variant="outline" className="w-full justify-start">
+                  Manage Resumes
+                </Button>
+              </Link>
+              <Link to="/admin/theme">
+                <Button variant="outline" className="w-full justify-start">
+                  Customize Theme
+                </Button>
+              </Link>
               <Link to="/admin/messages">
                 <Button variant="outline" className="w-full justify-start">
                   View Messages
