@@ -21,6 +21,9 @@ import AdminContent from "./pages/AdminContent";
 import AdminMessages from "./pages/AdminMessages";
 import AdminTheme from "./pages/AdminTheme";
 import AdminResume from "./pages/AdminResume";
+import AdminExperience from "./pages/AdminExperience";
+import AdminCertifications from "./pages/AdminCertifications";
+import AdminBlogs from "./pages/AdminBlogs";
 
 const queryClient = new QueryClient();
 
