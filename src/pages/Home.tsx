@@ -384,6 +384,73 @@ const Home = () => {
           </section>
         )}
 
+        {/* Services Section */}
+        <section className="container mx-auto px-4 py-20 relative">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">What I Offer</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Comprehensive development solutions tailored to your business needs
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                className="p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all"
+              >
+                <div className="p-3 rounded-lg bg-primary/10 w-fit mb-4">
+                  <Code2 className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">Full-Stack Development</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  End-to-end web application development using MERN stack. From concept to deployment, I handle the entire development lifecycle.
+                </p>
+              </motion.div>
+
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                className="p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all"
+              >
+                <div className="p-3 rounded-lg bg-accent/10 w-fit mb-4">
+                  <Star className="h-6 w-6 text-accent" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">API Development</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Robust REST APIs with secure authentication, error handling, and comprehensive documentation for seamless integration.
+                </p>
+              </motion.div>
+
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                className="p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all"
+              >
+                <div className="p-3 rounded-lg bg-primary/10 w-fit mb-4">
+                  <Sparkles className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-bold mb-3">UI/UX Implementation</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Beautiful, responsive interfaces using modern frameworks and best practices for optimal user experience across all devices.
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        </section>
+
         {/* Banner Carousel Section */}
         {bannerItems.length > 0 && (
           <section className="container mx-auto px-4 py-12">
