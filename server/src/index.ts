@@ -10,6 +10,9 @@ import projectRoutes from './routes/projects';
 import contentRoutes from './routes/content';
 import messageRoutes from './routes/messages';
 import resumeRoutes from './routes/resumes';
+import experienceRoutes from './routes/experience';
+import certificationRoutes from './routes/certifications';
+import blogRoutes from './routes/blogs';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
