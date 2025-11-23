@@ -11,6 +11,10 @@ import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
+import Experience from "./pages/Experience";
+import Certifications from "./pages/Certifications";
+import Blogs from "./pages/Blogs";
+import BlogDetail from "./pages/BlogDetail";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLogin from "./pages/AdminLogin";
@@ -21,6 +25,9 @@ import AdminContent from "./pages/AdminContent";
 import AdminMessages from "./pages/AdminMessages";
 import AdminTheme from "./pages/AdminTheme";
 import AdminResume from "./pages/AdminResume";
+import AdminExperience from "./pages/AdminExperience";
+import AdminCertifications from "./pages/AdminCertifications";
+import AdminBlogs from "./pages/AdminBlogs";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +42,10 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/skills" element={<Skills />} />
+          <Route path="/experience" element={<Experience />} />
+          <Route path="/certifications" element={<Certifications />} />
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />
           <Route path="/resume" element={<Resume />} />
@@ -93,6 +104,30 @@ const App = () => (
             element={
               <ProtectedRoute>
                 <AdminResume />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/experience"
+            element={
+              <ProtectedRoute>
+                <AdminExperience />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/certifications"
+            element={
+              <ProtectedRoute>
+                <AdminCertifications />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/blogs"
+            element={
+              <ProtectedRoute>
+                <AdminBlogs />
               </ProtectedRoute>
             }
           />

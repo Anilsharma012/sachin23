@@ -5,12 +5,15 @@ import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import AdminLayout from '@/components/layout/AdminLayout';
 import { motion } from 'framer-motion';
-import { FileText, Package, Mail } from 'lucide-react';
+import { FileText, Package, Mail, Briefcase, Award, BookOpen } from 'lucide-react';
 
 interface DashboardStats {
   totalProjects: number;
   featuredProjects: number;
   totalMessages: number;
+  totalExperience: number;
+  totalCertifications: number;
+  totalBlogs: number;
 }
 
 const AdminDashboard = () => {
@@ -18,21 +21,30 @@ const AdminDashboard = () => {
     totalProjects: 0,
     featuredProjects: 0,
     totalMessages: 0,
+    totalExperience: 0,
+    totalCertifications: 0,
+    totalBlogs: 0,
   });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadStats = async () => {
       try {
-        const [projects, messages] = await Promise.all([
+        const [projects, messages, experience, certifications, blogs] = await Promise.all([
           api.get<any[]>('/api/projects'),
           api.get<any[]>('/api/admin/messages'),
+          api.get<any[]>('/api/experience'),
+          api.get<any[]>('/api/certifications'),
+          api.get<any[]>('/api/blogs'),
         ]);
 
         setStats({
           totalProjects: projects.length,
           featuredProjects: projects.filter((p) => p.is_featured).length,
           totalMessages: messages.length,
+          totalExperience: experience.length,
+          totalCertifications: certifications.length,
+          totalBlogs: blogs.length,
         });
       } catch (error) {
         console.error('Failed to load stats:', error);
@@ -58,6 +70,24 @@ const AdminDashboard = () => {
       href: '/admin/projects',
     },
     {
+      title: 'Experiences',
+      value: stats.totalExperience,
+      icon: Briefcase,
+      href: '/admin/experience',
+    },
+    {
+      title: 'Certifications',
+      value: stats.totalCertifications,
+      icon: Award,
+      href: '/admin/certifications',
+    },
+    {
+      title: 'Blog Posts',
+      value: stats.totalBlogs,
+      icon: BookOpen,
+      href: '/admin/blogs',
+    },
+    {
       title: 'Messages Received',
       value: stats.totalMessages,
       icon: Mail,
@@ -73,7 +103,7 @@ const AdminDashboard = () => {
           <p className="text-muted-foreground mt-2">Welcome to your portfolio admin panel</p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
           {statCards.map((card, index) => {
             const Icon = card.icon;
             return (
@@ -109,6 +139,21 @@ const AdminDashboard = () => {
               <Link to="/admin/projects/new">
                 <Button variant="outline" className="w-full justify-start">
                   + Create New Project
+                </Button>
+              </Link>
+              <Link to="/admin/experience">
+                <Button variant="outline" className="w-full justify-start">
+                  Manage Experience
+                </Button>
+              </Link>
+              <Link to="/admin/certifications">
+                <Button variant="outline" className="w-full justify-start">
+                  Manage Certifications
+                </Button>
+              </Link>
+              <Link to="/admin/blogs">
+                <Button variant="outline" className="w-full justify-start">
+                  Create Blog Post
                 </Button>
               </Link>
               <Link to="/admin/content">

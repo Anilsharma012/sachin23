@@ -6,6 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import PageLayout from "@/components/layout/PageLayout";
 import { api } from "@/lib/api";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Briefcase, Award, BookOpen } from "lucide-react";
 
 interface HeroContent {
   title?: string;
@@ -723,6 +725,102 @@ const Home = () => {
               <Link to="/skills">
                 <Button size="lg" variant="outline" className="gap-2">
                   View Complete Skill Set
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Experience Section */}
+        <section className="container mx-auto px-4 py-20 relative">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Professional Experience</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                My journey in software development with diverse roles and responsibilities
+              </p>
+            </motion.div>
+
+            <div className="text-center">
+              <Link to="/experience">
+                <Button size="lg" variant="outline" className="gap-2">
+                  View My Experience
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Certifications Section */}
+        <section className="container mx-auto px-4 py-20 relative">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Certifications & Training</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Professional certifications and training courses I have completed
+              </p>
+            </motion.div>
+
+            <div className="text-center">
+              <Link to="/certifications">
+                <Button size="lg" variant="outline" className="gap-2">
+                  View Certifications
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Blog Section */}
+        <section className="container mx-auto px-4 py-20 relative">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Latest Blog Posts</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Articles, tutorials, and insights about web development and technology
+              </p>
+            </motion.div>
+
+            <div className="text-center">
+              <Link to="/blogs">
+                <Button size="lg" variant="outline" className="gap-2">
+                  Explore All Blog Posts
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
