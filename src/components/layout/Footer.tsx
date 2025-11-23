@@ -22,8 +22,14 @@ const Footer = () => {
               <Link to="/about" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
                 About
               </Link>
+              <Link to="/experience" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
+                Experience
+              </Link>
               <Link to="/projects" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
                 Projects
+              </Link>
+              <Link to="/blogs" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
+                Blogs
               </Link>
               <Link to="/contact" className="block text-sm text-muted-foreground hover:text-primary transition-colors">
                 Contact
