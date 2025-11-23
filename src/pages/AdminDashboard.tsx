@@ -70,6 +70,24 @@ const AdminDashboard = () => {
       href: '/admin/projects',
     },
     {
+      title: 'Experiences',
+      value: stats.totalExperience,
+      icon: Briefcase,
+      href: '/admin/experience',
+    },
+    {
+      title: 'Certifications',
+      value: stats.totalCertifications,
+      icon: Award,
+      href: '/admin/certifications',
+    },
+    {
+      title: 'Blog Posts',
+      value: stats.totalBlogs,
+      icon: BookOpen,
+      href: '/admin/blogs',
+    },
+    {
       title: 'Messages Received',
       value: stats.totalMessages,
       icon: Mail,
