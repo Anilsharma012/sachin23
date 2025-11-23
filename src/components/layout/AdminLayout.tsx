@@ -10,6 +10,9 @@ import {
   LogOut,
   Menu,
   X,
+  Briefcase,
+  Award,
+  BookOpen,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
