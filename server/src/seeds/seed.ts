@@ -3,6 +3,9 @@ import { connectDB, disconnectDB } from '../config/database';
 import { AdminUser } from '../models/AdminUser';
 import { Project } from '../models/Project';
 import { ContentSection } from '../models/ContentSection';
+import { Experience } from '../models/Experience';
+import { Certification } from '../models/Certification';
+import { Blog } from '../models/Blog';
 import { hashPassword } from '../utils/password';
 
 const seed = async () => {
