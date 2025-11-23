@@ -399,55 +399,121 @@ const Home = () => {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">What I Offer</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">What I Can Build</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Comprehensive development solutions tailored to your business needs
+                Comprehensive development solutions for diverse business needs - from web apps to enterprise systems
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Web Development */}
               <motion.div
                 variants={itemVariants}
-                whileHover={{ y: -5 }}
-                className="p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all"
+                whileHover={{ y: -5, borderColor: 'hsl(var(--primary))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
               >
-                <div className="p-3 rounded-lg bg-primary/10 w-fit mb-4">
-                  <Code2 className="h-6 w-6 text-primary" />
+                <div className="p-3 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 w-fit mb-4">
+                  <Globe className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">Full-Stack Development</h3>
+                <h3 className="text-lg font-bold mb-2">Web Development</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  End-to-end web application development using MERN stack. From concept to deployment, I handle the entire development lifecycle.
+                  Modern, responsive websites and web applications using React, Node.js, and MongoDB. Fast, secure, and scalable solutions.
                 </p>
               </motion.div>
 
+              {/* Mobile App Development */}
               <motion.div
                 variants={itemVariants}
-                whileHover={{ y: -5 }}
-                className="p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all"
+                whileHover={{ y: -5, borderColor: 'hsl(var(--accent))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
               >
-                <div className="p-3 rounded-lg bg-accent/10 w-fit mb-4">
-                  <Star className="h-6 w-6 text-accent" />
+                <div className="p-3 rounded-lg bg-gradient-to-br from-accent/20 to-accent/10 w-fit mb-4">
+                  <Smartphone className="h-6 w-6 text-accent" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">API Development</h3>
+                <h3 className="text-lg font-bold mb-2">App Development</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Robust REST APIs with secure authentication, error handling, and comprehensive documentation for seamless integration.
+                  Full-featured mobile applications with intuitive interfaces, offline capabilities, and seamless API integration.
                 </p>
               </motion.div>
 
+              {/* SaaS Solutions */}
               <motion.div
                 variants={itemVariants}
                 whileHover={{ y: -5 }}
-                className="p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all"
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
               >
-                <div className="p-3 rounded-lg bg-primary/10 w-fit mb-4">
-                  <Sparkles className="h-6 w-6 text-primary" />
+                <div className="p-3 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 w-fit mb-4">
+                  <Zap className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold mb-3">UI/UX Implementation</h3>
+                <h3 className="text-lg font-bold mb-2">SaaS Platforms</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Beautiful, responsive interfaces using modern frameworks and best practices for optimal user experience across all devices.
+                  Multi-tenant SaaS applications with subscription management, user authentication, and advanced analytics dashboards.
+                </p>
+              </motion.div>
+
+              {/* Inventory Management */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5, borderColor: 'hsl(var(--accent))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-accent/20 to-accent/10 w-fit mb-4">
+                  <Package className="h-6 w-6 text-accent" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Inventory Management</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Complete inventory tracking systems with stock management, barcode scanning, and real-time reporting capabilities.
+                </p>
+              </motion.div>
+
+              {/* ERP Systems */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 w-fit mb-4">
+                  <Settings className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">ERP Systems</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Enterprise Resource Planning solutions integrating finance, HR, operations, and supply chain management.
+                </p>
+              </motion.div>
+
+              {/* Database & API */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5, borderColor: 'hsl(var(--accent))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-accent/20 to-accent/10 w-fit mb-4">
+                  <Database className="h-6 w-6 text-accent" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Database & APIs</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Robust database design, REST APIs, GraphQL, and integration solutions for seamless data flow across systems.
                 </p>
               </motion.div>
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="text-center mt-12"
+            >
+              <p className="text-muted-foreground mb-4 max-w-2xl mx-auto">
+                Not seeing what you need? I'm flexible and can build custom solutions tailored to your specific requirements.
+              </p>
+              <Link to="/contact">
+                <Button size="lg" className="gap-2">
+                  Discuss Your Project
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </motion.div>
           </motion.div>
         </section>
 
