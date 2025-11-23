@@ -21,6 +21,9 @@ const AdminDashboard = () => {
     totalProjects: 0,
     featuredProjects: 0,
     totalMessages: 0,
+    totalExperience: 0,
+    totalCertifications: 0,
+    totalBlogs: 0,
   });
   const [loading, setLoading] = useState(true);
 
