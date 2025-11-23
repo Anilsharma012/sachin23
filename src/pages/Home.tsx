@@ -280,7 +280,7 @@ const Home = () => {
               >
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
                 <p className="text-muted-foreground max-w-2xl mx-auto">
-                  Check out some of my best work
+                  Explore a selection of my most impactful projects built with modern technologies, clean code, and a focus on delivering exceptional user experiences
                 </p>
               </motion.div>
 
