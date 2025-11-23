@@ -503,49 +503,87 @@ const Home = () => {
         )}
 
         {/* About Section */}
-        {aboutContent.summary && (
-          <section
-            className="container mx-auto px-4 py-20 relative"
-            style={{
-              backgroundImage: backgroundsContent.about
-                ? `url(${backgroundsContent.about})`
-                : undefined,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundAttachment: "fixed",
-            }}
+        <section
+          className="container mx-auto px-4 py-20 relative"
+          style={{
+            backgroundImage: backgroundsContent.about
+              ? `url(${backgroundsContent.about})`
+              : undefined,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundAttachment: "fixed",
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto relative z-10"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">About Me</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8 text-center">
+              {aboutContent.summary || "I'm a passionate MERN Stack developer with 1+ year of experience building scalable, modern web applications. I specialize in creating efficient, secure, and user-friendly solutions that solve real-world problems."}
+            </p>
 
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="max-w-3xl mx-auto relative z-10"
-            >
-              <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">About Me</h2>
-              <motion.p className="text-lg text-muted-foreground leading-relaxed mb-6 text-center">
-                {aboutContent.summary}
-              </motion.p>
+            {aboutContent.highlights && aboutContent.highlights.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {aboutContent.highlights.map((highlight, index) => (
+                  <motion.div
+                    key={index}
+                    variants={itemVariants}
+                    className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                  >
+                    <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                    <p>{highlight}</p>
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Full-stack expertise in MongoDB, Express, React, and Node.js</p>
+                </motion.div>
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Proven track record of delivering quality projects on time</p>
+                </motion.div>
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Clean code practices and attention to detail</p>
+                </motion.div>
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Strong communication and collaborative problem-solving</p>
+                </motion.div>
+              </div>
+            )}
 
-              {aboutContent.highlights && aboutContent.highlights.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {aboutContent.highlights.map((highlight, index) => (
-                    <motion.div
-                      key={index}
-                      variants={itemVariants}
-                      className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
-                    >
-                      <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
-                      <p>{highlight}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          </section>
-        )}
+            <div className="mt-8 text-center">
+              <Link to="/about">
+                <Button size="lg" variant="outline" className="gap-2">
+                  Learn More About Me
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </section>
 
         {/* Tech Stack Section */}
         {allTechs.length > 0 && (
