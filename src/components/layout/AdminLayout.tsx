@@ -29,6 +29,9 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
   const navItems = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/projects', label: 'Projects', icon: Package },
+    { href: '/admin/experience', label: 'Experience', icon: Briefcase },
+    { href: '/admin/certifications', label: 'Certifications', icon: Award },
+    { href: '/admin/blogs', label: 'Blogs', icon: BookOpen },
     { href: '/admin/content', label: 'Content', icon: FileText },
     { href: '/admin/messages', label: 'Messages', icon: Mail },
   ];
