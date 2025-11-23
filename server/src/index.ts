@@ -9,6 +9,7 @@ import authRoutes from './routes/auth';
 import projectRoutes from './routes/projects';
 import contentRoutes from './routes/content';
 import messageRoutes from './routes/messages';
+import resumeRoutes from './routes/resumes';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
