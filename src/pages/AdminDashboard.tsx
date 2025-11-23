@@ -30,15 +30,21 @@ const AdminDashboard = () => {
   useEffect(() => {
     const loadStats = async () => {
       try {
-        const [projects, messages] = await Promise.all([
+        const [projects, messages, experience, certifications, blogs] = await Promise.all([
           api.get<any[]>('/api/projects'),
           api.get<any[]>('/api/admin/messages'),
+          api.get<any[]>('/api/experience'),
+          api.get<any[]>('/api/certifications'),
+          api.get<any[]>('/api/blogs'),
         ]);
 
         setStats({
           totalProjects: projects.length,
           featuredProjects: projects.filter((p) => p.is_featured).length,
           totalMessages: messages.length,
+          totalExperience: experience.length,
+          totalCertifications: certifications.length,
+          totalBlogs: blogs.length,
         });
       } catch (error) {
         console.error('Failed to load stats:', error);
