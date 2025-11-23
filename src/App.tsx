@@ -20,6 +20,7 @@ import AdminProjectForm from "./pages/AdminProjectForm";
 import AdminContent from "./pages/AdminContent";
 import AdminMessages from "./pages/AdminMessages";
 import AdminTheme from "./pages/AdminTheme";
+import AdminResume from "./pages/AdminResume";
 
 const queryClient = new QueryClient();
 
