@@ -88,6 +88,14 @@ const App = () => (
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/admin/resume"
+            element={
+              <ProtectedRoute>
+                <AdminResume />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
