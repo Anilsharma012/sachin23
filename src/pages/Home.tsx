@@ -586,29 +586,41 @@ const Home = () => {
         </section>
 
         {/* Tech Stack Section */}
-        {allTechs.length > 0 && (
-          <section
-            className="container mx-auto px-4 py-20 relative"
-            style={{
-              backgroundImage: backgroundsContent.skills
-                ? `url(${backgroundsContent.skills})`
-                : undefined,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundAttachment: "fixed",
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
+        <section
+          className="container mx-auto px-4 py-20 relative"
+          style={{
+            backgroundImage: backgroundsContent.skills
+              ? `url(${backgroundsContent.skills})`
+              : undefined,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundAttachment: "fixed",
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
 
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="relative z-10"
+          >
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="relative z-10"
+              className="text-center mb-16"
             >
-              <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Tech Stack</h2>
-              <div className="flex flex-wrap justify-center gap-4">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Tech Stack & Skills</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Modern technologies and tools I use to build high-quality applications
+              </p>
+            </motion.div>
+
+            {allTechs.length > 0 ? (
+              <div className="flex flex-wrap justify-center gap-3 mb-8">
                 {allTechs.map((tech, index) => (
                   <motion.div
                     key={tech}
@@ -623,9 +635,34 @@ const Home = () => {
                   </motion.div>
                 ))}
               </div>
-            </motion.div>
-          </section>
-        )}
+            ) : (
+              <div className="flex flex-wrap justify-center gap-3 mb-8">
+                {['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'REST APIs', 'JWT', 'Git', 'Linux', 'Nginx'].map((tech, index) => (
+                  <motion.div
+                    key={tech}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    whileHover={{ scale: 1.1, y: -5 }}
+                    transition={{ delay: index * 0.05 }}
+                    viewport={{ once: true }}
+                    className="px-4 py-2 rounded-full border border-primary/20 bg-primary/5 backdrop-blur-sm hover:bg-primary/10 transition-all"
+                  >
+                    {tech}
+                  </motion.div>
+                ))}
+              </div>
+            )}
+
+            <div className="text-center">
+              <Link to="/skills">
+                <Button size="lg" variant="outline" className="gap-2">
+                  View Complete Skill Set
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </section>
 
         {/* CTA Section */}
         <section className="container mx-auto px-4 py-20">
