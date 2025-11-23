@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code2, Sparkles, ExternalLink, Github, Star } from "lucide-react";
+import { ArrowRight, Code2, Sparkles, ExternalLink, Github, Star, Smartphone, Globe, Zap, Package, Settings, Database } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
@@ -280,7 +280,7 @@ const Home = () => {
               >
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
                 <p className="text-muted-foreground max-w-2xl mx-auto">
-                  Check out some of my best work
+                  Explore a selection of my most impactful projects built with modern technologies, clean code, and a focus on delivering exceptional user experiences
                 </p>
               </motion.div>
 
@@ -384,6 +384,139 @@ const Home = () => {
           </section>
         )}
 
+        {/* Services Section */}
+        <section className="container mx-auto px-4 py-20 relative">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">What I Can Build</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Comprehensive development solutions for diverse business needs - from web apps to enterprise systems
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Web Development */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5, borderColor: 'hsl(var(--primary))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 w-fit mb-4">
+                  <Globe className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Web Development</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Modern, responsive websites and web applications using React, Node.js, and MongoDB. Fast, secure, and scalable solutions.
+                </p>
+              </motion.div>
+
+              {/* Mobile App Development */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5, borderColor: 'hsl(var(--accent))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-accent/20 to-accent/10 w-fit mb-4">
+                  <Smartphone className="h-6 w-6 text-accent" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">App Development</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Full-featured mobile applications with intuitive interfaces, offline capabilities, and seamless API integration.
+                </p>
+              </motion.div>
+
+              {/* SaaS Solutions */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 w-fit mb-4">
+                  <Zap className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">SaaS Platforms</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Multi-tenant SaaS applications with subscription management, user authentication, and advanced analytics dashboards.
+                </p>
+              </motion.div>
+
+              {/* Inventory Management */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5, borderColor: 'hsl(var(--accent))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-accent/20 to-accent/10 w-fit mb-4">
+                  <Package className="h-6 w-6 text-accent" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Inventory Management</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Complete inventory tracking systems with stock management, barcode scanning, and real-time reporting capabilities.
+                </p>
+              </motion.div>
+
+              {/* ERP Systems */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-primary/20 to-primary/10 w-fit mb-4">
+                  <Settings className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">ERP Systems</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Enterprise Resource Planning solutions integrating finance, HR, operations, and supply chain management.
+                </p>
+              </motion.div>
+
+              {/* Database & API */}
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ y: -5, borderColor: 'hsl(var(--accent))' }}
+                className="p-6 rounded-xl border border-border bg-card/50 backdrop-blur hover:shadow-lg transition-all"
+              >
+                <div className="p-3 rounded-lg bg-gradient-to-br from-accent/20 to-accent/10 w-fit mb-4">
+                  <Database className="h-6 w-6 text-accent" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Database & APIs</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Robust database design, REST APIs, GraphQL, and integration solutions for seamless data flow across systems.
+                </p>
+              </motion.div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="text-center mt-12"
+            >
+              <p className="text-muted-foreground mb-4 max-w-2xl mx-auto">
+                Not seeing what you need? I'm flexible and can build custom solutions tailored to your specific requirements.
+              </p>
+              <Link to="/contact">
+                <Button size="lg" className="gap-2">
+                  Discuss Your Project
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </section>
+
         {/* Banner Carousel Section */}
         {bannerItems.length > 0 && (
           <section className="container mx-auto px-4 py-12">
@@ -436,74 +569,124 @@ const Home = () => {
         )}
 
         {/* About Section */}
-        {aboutContent.summary && (
-          <section
-            className="container mx-auto px-4 py-20 relative"
-            style={{
-              backgroundImage: backgroundsContent.about
-                ? `url(${backgroundsContent.about})`
-                : undefined,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundAttachment: "fixed",
-            }}
+        <section
+          className="container mx-auto px-4 py-20 relative"
+          style={{
+            backgroundImage: backgroundsContent.about
+              ? `url(${backgroundsContent.about})`
+              : undefined,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundAttachment: "fixed",
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto relative z-10"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">About Me</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8 text-center">
+              {aboutContent.summary || "I'm a passionate MERN Stack developer with 1+ year of experience building scalable, modern web applications. I specialize in creating efficient, secure, and user-friendly solutions that solve real-world problems."}
+            </p>
 
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="max-w-3xl mx-auto relative z-10"
-            >
-              <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">About Me</h2>
-              <motion.p className="text-lg text-muted-foreground leading-relaxed mb-6 text-center">
-                {aboutContent.summary}
-              </motion.p>
+            {aboutContent.highlights && aboutContent.highlights.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {aboutContent.highlights.map((highlight, index) => (
+                  <motion.div
+                    key={index}
+                    variants={itemVariants}
+                    className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                  >
+                    <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                    <p>{highlight}</p>
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Full-stack expertise in MongoDB, Express, React, and Node.js</p>
+                </motion.div>
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Proven track record of delivering quality projects on time</p>
+                </motion.div>
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Clean code practices and attention to detail</p>
+                </motion.div>
+                <motion.div
+                  variants={itemVariants}
+                  className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
+                >
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
+                  <p>Strong communication and collaborative problem-solving</p>
+                </motion.div>
+              </div>
+            )}
 
-              {aboutContent.highlights && aboutContent.highlights.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {aboutContent.highlights.map((highlight, index) => (
-                    <motion.div
-                      key={index}
-                      variants={itemVariants}
-                      className="flex items-center gap-3 p-4 rounded-lg border border-border bg-card/50"
-                    >
-                      <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
-                      <p>{highlight}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          </section>
-        )}
+            <div className="mt-8 text-center">
+              <Link to="/about">
+                <Button size="lg" variant="outline" className="gap-2">
+                  Learn More About Me
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </section>
 
         {/* Tech Stack Section */}
-        {allTechs.length > 0 && (
-          <section
-            className="container mx-auto px-4 py-20 relative"
-            style={{
-              backgroundImage: backgroundsContent.skills
-                ? `url(${backgroundsContent.skills})`
-                : undefined,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundAttachment: "fixed",
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
+        <section
+          className="container mx-auto px-4 py-20 relative"
+          style={{
+            backgroundImage: backgroundsContent.skills
+              ? `url(${backgroundsContent.skills})`
+              : undefined,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundAttachment: "fixed",
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95 pointer-events-none" />
 
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="relative z-10"
+          >
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="relative z-10"
+              className="text-center mb-16"
             >
-              <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Tech Stack</h2>
-              <div className="flex flex-wrap justify-center gap-4">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Tech Stack & Skills</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Modern technologies and tools I use to build high-quality applications
+              </p>
+            </motion.div>
+
+            {allTechs.length > 0 ? (
+              <div className="flex flex-wrap justify-center gap-3 mb-8">
                 {allTechs.map((tech, index) => (
                   <motion.div
                     key={tech}
@@ -518,9 +701,34 @@ const Home = () => {
                   </motion.div>
                 ))}
               </div>
-            </motion.div>
-          </section>
-        )}
+            ) : (
+              <div className="flex flex-wrap justify-center gap-3 mb-8">
+                {['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'REST APIs', 'JWT', 'Git', 'Linux', 'Nginx'].map((tech, index) => (
+                  <motion.div
+                    key={tech}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    whileHover={{ scale: 1.1, y: -5 }}
+                    transition={{ delay: index * 0.05 }}
+                    viewport={{ once: true }}
+                    className="px-4 py-2 rounded-full border border-primary/20 bg-primary/5 backdrop-blur-sm hover:bg-primary/10 transition-all"
+                  >
+                    {tech}
+                  </motion.div>
+                ))}
+              </div>
+            )}
+
+            <div className="text-center">
+              <Link to="/skills">
+                <Button size="lg" variant="outline" className="gap-2">
+                  View Complete Skill Set
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </section>
 
         {/* CTA Section */}
         <section className="container mx-auto px-4 py-20">
@@ -529,18 +737,32 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="text-center space-y-6"
+            className="relative"
           >
-            <h2 className="text-3xl md:text-4xl font-bold">Ready to Work Together?</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Let's create something amazing together
-            </p>
-            <Link to="/contact">
-              <Button size="lg" className="group">
-                Get In Touch
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 rounded-2xl blur-xl" />
+
+            <div className="relative p-8 md:p-16 rounded-2xl border border-border/50 bg-card/50 backdrop-blur text-center space-y-6">
+              <h2 className="text-3xl md:text-5xl font-bold">Ready to Build Something Great?</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Whether you have a specific project in mind or just want to explore possibilities,
+                I'm excited to discuss how I can help bring your vision to life.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <Link to="/contact">
+                  <Button size="lg" className="group">
+                    Start a Project
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+                <Link to="/projects">
+                  <Button size="lg" variant="outline" className="group">
+                    View My Work
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
           </motion.div>
         </section>
       </div>

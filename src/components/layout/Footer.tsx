@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
+import Logo from "@/components/Logo";
 
 const Footer = () => {
   return (
@@ -7,9 +8,11 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4">Sachin Takoria</h3>
+            <div className="mb-4">
+              <Logo className="flex items-center space-x-3" textColor="text-foreground" />
+            </div>
             <p className="text-muted-foreground text-sm">
-              MERN Stack Developer building full-stack applications with modern technologies.
+              Building modern, scalable solutions with cutting-edge technologies for businesses of all sizes.
             </p>
           </div>
 
