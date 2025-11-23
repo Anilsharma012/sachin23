@@ -5,12 +5,15 @@ import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import AdminLayout from '@/components/layout/AdminLayout';
 import { motion } from 'framer-motion';
-import { FileText, Package, Mail } from 'lucide-react';
+import { FileText, Package, Mail, Briefcase, Award, BookOpen } from 'lucide-react';
 
 interface DashboardStats {
   totalProjects: number;
   featuredProjects: number;
   totalMessages: number;
+  totalExperience: number;
+  totalCertifications: number;
+  totalBlogs: number;
 }
 
 const AdminDashboard = () => {
