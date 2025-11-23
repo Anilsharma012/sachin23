@@ -671,18 +671,32 @@ const Home = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="text-center space-y-6"
+            className="relative"
           >
-            <h2 className="text-3xl md:text-4xl font-bold">Ready to Work Together?</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Let's create something amazing together
-            </p>
-            <Link to="/contact">
-              <Button size="lg" className="group">
-                Get In Touch
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 rounded-2xl blur-xl" />
+
+            <div className="relative p-8 md:p-16 rounded-2xl border border-border/50 bg-card/50 backdrop-blur text-center space-y-6">
+              <h2 className="text-3xl md:text-5xl font-bold">Ready to Build Something Great?</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Whether you have a specific project in mind or just want to explore possibilities,
+                I'm excited to discuss how I can help bring your vision to life.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <Link to="/contact">
+                  <Button size="lg" className="group">
+                    Start a Project
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+                <Link to="/projects">
+                  <Button size="lg" variant="outline" className="group">
+                    View My Work
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
           </motion.div>
         </section>
       </div>
