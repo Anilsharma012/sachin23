@@ -6,6 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import PageLayout from "@/components/layout/PageLayout";
 import { api } from "@/lib/api";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Briefcase, Award, BookOpen } from "lucide-react";
 
 interface HeroContent {
   title?: string;
