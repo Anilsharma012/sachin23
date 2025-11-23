@@ -141,6 +141,21 @@ const AdminDashboard = () => {
                   + Create New Project
                 </Button>
               </Link>
+              <Link to="/admin/experience">
+                <Button variant="outline" className="w-full justify-start">
+                  Manage Experience
+                </Button>
+              </Link>
+              <Link to="/admin/certifications">
+                <Button variant="outline" className="w-full justify-start">
+                  Manage Certifications
+                </Button>
+              </Link>
+              <Link to="/admin/blogs">
+                <Button variant="outline" className="w-full justify-start">
+                  Create Blog Post
+                </Button>
+              </Link>
               <Link to="/admin/content">
                 <Button variant="outline" className="w-full justify-start">
                   Edit Content Sections
