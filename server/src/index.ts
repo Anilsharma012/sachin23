@@ -45,11 +45,17 @@ app.use('/api/admin/projects', projectRoutes);
 app.use('/api/admin/content', contentRoutes);
 app.use('/api/admin/messages', messageRoutes);
 app.use('/api/admin/resumes', resumeRoutes);
+app.use('/api/admin/experience', experienceRoutes);
+app.use('/api/admin/certifications', certificationRoutes);
+app.use('/api/admin/blogs', blogRoutes);
 
 app.use('/api/projects', projectRoutes);
 app.use('/api/content', contentRoutes);
 app.use('/api/contact', messageRoutes);
 app.use('/api/resumes', resumeRoutes);
+app.use('/api/experience', experienceRoutes);
+app.use('/api/certifications', certificationRoutes);
+app.use('/api/blogs', blogRoutes);
 
 app.use(errorHandler);
 
